@@ -109,7 +109,7 @@ Xray не повторно шифрует HTTPS-трафик, но шифруе�
 **Решения:**
 
 - Отключите WebRTC и QUIC в браузере
-- Заблокируйте UDP 443 правилом роутинга (TProxy/Mixed):
+- Заблокируйте UDP 443 правилом роутинга (TProxy/Hybrid):
 
 ```json
 {
@@ -193,7 +193,13 @@ xkeen -d 30
 
 **A:** Убедитесь в параметре `"routeOnly": true` (Xray) или `"override-destination": false` (Mihomo).
 
-Для XKeen 1.1.3.9 поместите скрипт `aghfix.sh` в `/opt/etc/ndm/netfilter.d/` и сделайте исполняемым:
+Для XKeen 2.0+ фикс уже встроен в основной скрипт. Включите его командой:
+
+```shell
+xkeen -aghfix on
+```
+
+Для XKeen 1.1.3.9 и младше поместите внешний скрипт `aghfix.sh` в `/opt/etc/ndm/netfilter.d/` и сделайте исполняемым:
 
 ```shell
 chmod +x /opt/etc/ndm/netfilter.d/aghfix.sh
